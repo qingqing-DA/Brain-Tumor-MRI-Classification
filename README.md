@@ -3,6 +3,8 @@ Brain MRI Image Classification Using CNN and ResNet18 Transfer Learning with PyT
 # Brain Tumor MRI Classification Using Deep Learning
 
 **Deep Learning | PyTorch | Medical Image Classification | Computer Vision**
+<img width="2670" height="1586" alt="model_comparison" src="https://github.com/user-attachments/assets/556ea07c-2834-4683-87f7-ab991a7a43c7" />
+
 
 ## 1. Project Overview
 
