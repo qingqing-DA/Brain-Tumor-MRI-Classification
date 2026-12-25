@@ -1,132 +1,143 @@
-# Brain-Tumor-MRI-Classification
-Brain MRI Image Classification Using CNN and ResNet18 Transfer Learning with PyTorch
 # Brain Tumor MRI Classification Using Deep Learning
 
-**Deep Learning | PyTorch | Medical Image Classification | Computer Vision**
-<img width="2670" height="1586" alt="model_comparison" src="https://github.com/user-attachments/assets/556ea07c-2834-4683-87f7-ab991a7a43c7" />
+**A Deep Learning Project Using PyTorch to Classify Brain MRI Images into Four Categories**
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-red)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Model%20Evaluation-orange)
+![Status](https://img.shields.io/badge/Project-Completed-success)
 
 ## 1. Project Overview
 
-This project explores the application of deep learning techniques for brain MRI image classification.
+This project explores the application of deep learning techniques to brain MRI image classification.
 
-Using Python and PyTorch, the project aims to develop and evaluate deep learning models to classify brain MRI images into four categories:
+Using Python and PyTorch, I developed and compared two image classification models:
 
-- Glioma
-- Meningioma
-- Pituitary Tumor
-- No Tumor
+- **Custom Convolutional Neural Network (CNN)**
+- **ResNet18 with Transfer Learning**
 
-Two deep learning approaches are investigated: a custom Convolutional Neural Network (CNN) and ResNet18 with transfer learning.
+The objective was to classify brain MRI images into four categories: Glioma, Meningioma, No Tumor, and Pituitary.
 
-The project follows an end-to-end workflow, including image data exploration, preprocessing, model development, training, evaluation, and visualization.
+The project covers the complete machine learning workflow, including data exploration, image preprocessing, model development, training, validation, and independent testing.
 
-**Project Status:** In Progress
+## 2. Project Objectives
 
-## 2. Research Objectives
-
-The main objectives are:
-
-- Explore and preprocess brain MRI image datasets.
-- Develop a CNN model for multi-class image classification.
-- Apply transfer learning using a pretrained ResNet18 model.
-- Implement image augmentation techniques to improve model generalization.
-- Compare model performance using classification evaluation metrics.
-- Analyze model predictions and classification errors.
+- Explore and analyze the structure and distribution of MRI image data.
+- Perform image preprocessing and data augmentation.
+- Build a custom CNN architecture using PyTorch.
+- Apply transfer learning using pretrained ResNet18.
+- Compare model performance using classification metrics.
+- Analyze classification errors and identify opportunities for improvement.
 
 ## 3. Dataset Description
 
-The project is designed to use a publicly available Brain Tumor MRI dataset from Kaggle.
+The dataset contains 7,200 MRI images across four categories.
 
-The dataset contains four image categories:
+| Category | Training | Testing | Total |
+|---|---:|---:|---:|
+| Glioma | 1,400 | 400 | 1,800 |
+| Meningioma | 1,400 | 400 | 1,800 |
+| No Tumor | 1,400 | 400 | 1,800 |
+| Pituitary | 1,400 | 400 | 1,800 |
+| **Total** | **5,600** | **1,600** | **7,200** |
 
-| Class | Description |
-|---|---|
-| Glioma | MRI images associated with glioma |
-| Meningioma | MRI images associated with meningioma |
-| Pituitary | MRI images associated with pituitary tumors |
-| No Tumor | MRI images without an identified tumor |
+The original training set was divided into training and validation subsets using stratified sampling.
 
-**Dataset Source:** [Kaggle – Brain Tumor MRI Dataset](https://www.kaggle.com/datasets)
+- Training: 4,480 images
+- Validation: 1,120 images
+- Testing: 1,600 images
 
-The exact dataset link, image counts, and train/test split will be documented after the dataset is selected and inspected.
-
-*Note: The dataset is intended for research and educational purposes. Model predictions are not intended for clinical diagnosis.*
+The independent testing set was reserved for final model evaluation.
 
 ## 4. Methodology
 
-### 4.1 Data Exploration and Preprocessing
+### Step 1: Data Exploration and Preprocessing
 
-The following preprocessing steps are planned:
+- Examined dataset structure and class distribution.
+- Inspected image dimensions and image quality.
+- Resized images to 224 × 224 pixels.
+- Converted images into PyTorch tensors.
+- Applied ImageNet normalization.
+- Used random horizontal flipping and random rotation for training augmentation.
+- Created stratified training and validation subsets.
 
-- Inspect image dimensions and image formats.
-- Analyze the number of images in each class.
-- Resize images to a consistent input size.
-- Convert images into PyTorch tensors.
-- Normalize image pixel values.
-- Apply data augmentation to training images.
-- Separate training, validation, and testing datasets.
+### Step 2: Model Development
 
-### 4.2 Deep Learning Models
+**Custom CNN**
 
-**Model 1: Custom Convolutional Neural Network (CNN)**
+Developed a CNN from scratch with four convolutional blocks, batch normalization, ReLU activation, max pooling, adaptive average pooling, and dropout.
 
-A custom CNN will be developed as a baseline classification model.
+**ResNet18 Transfer Learning**
 
-The architecture includes:
+Used pretrained ResNet18 as a feature extractor. Replaced the original classification layer with a four-class output layer and froze the pretrained feature extraction layers during training.
 
-- Convolutional Layers
-- ReLU Activation
-- Max Pooling
-- Fully Connected Layers
-- Dropout
-- Softmax-based class probability interpretation
+### Step 3: Model Evaluation
 
-**Model 2: ResNet18 Transfer Learning**
+Evaluated both models on the independent testing dataset using:
 
-A pretrained ResNet18 model will be adapted for four-class brain MRI classification.
-
-The approach includes:
-
-- Loading pretrained ResNet18 weights.
-- Replacing the final fully connected layer.
-- Fine-tuning selected model parameters.
-- Training and validating the adapted model.
-
-### 4.3 Model Training
-
-The training process will use:
-
-- Loss Function: Cross-Entropy Loss
-- Optimizer: Adam
-- Learning Rate: To be determined experimentally
-- Batch Size: To be determined
-- Epochs: To be determined
-
-Training and validation performance will be monitored throughout the training process.
-
-## 5. Model Evaluation
-
-The models will be evaluated using the following metrics:
-
-| Metric | Purpose |
-|---|---|
-| Accuracy | Overall classification performance |
-| Precision | Proportion of positive predictions that are correct |
-| Recall | Proportion of actual positive samples correctly identified |
-| F1-score | Balance between precision and recall |
-| Confusion Matrix | Analysis of correct and incorrect classifications |
-
-Additional visualizations will include:
-
-- Training and Validation Loss Curves
-- Training and Validation Accuracy Curves
+- Accuracy
+- Precision
+- Recall
+- F1-score
 - Confusion Matrix
-- Sample Prediction Results
 
-Model comparison will be conducted using the same test dataset and evaluation criteria.
+## 5. Experimental Results
 
-## 6. Project Structure
+### Overall Test Performance
+
+| Metric | Custom CNN | ResNet18 |
+|---|---:|---:|
+| Accuracy | **81.75%** | 79.50% |
+| Macro Precision | **82.32%** | 79.54% |
+| Macro Recall | **81.75%** | 79.50% |
+| Macro F1-score | **81.58%** | 78.76% |
+
+The Custom CNN achieved higher overall test performance than the ResNet18 configuration in this experiment.
+
+### Class-Level Recall
+
+| Category | Custom CNN | ResNet18 |
+|---|---:|---:|
+| Glioma | 70.25% | 68.00% |
+| Meningioma | 76.75% | 59.00% |
+| No Tumor | 99.25% | 98.25% |
+| Pituitary | 80.75% | **92.75%** |
+
+The class-level results show that model performance varied across categories. ResNet18 achieved higher recall for Pituitary, while the Custom CNN performed better for Glioma and Meningioma.
+
+### Model Performance Comparison
+
+![Model Comparison](outputs/figures/model_comparison.png)
+
+### Training Performance
+
+![Custom CNN Training Loss](outputs/figures/cnn_training_loss.png)
+
+### Confusion Matrix
+
+![ResNet18 Confusion Matrix](outputs/figures/resnet18_confusion_matrix.png)
+
+## 6. Key Findings
+
+- The Custom CNN achieved 81.75% test accuracy, outperforming the frozen-feature-extractor ResNet18 configuration.
+- Both models achieved high recall for the No Tumor category.
+- Meningioma classification was more challenging for ResNet18.
+- ResNet18 achieved higher recall for Pituitary.
+- Class-level metrics and confusion matrices provided additional insights beyond overall accuracy.
+
+## 7. Technologies and Tools
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Deep Learning | PyTorch, CNN, ResNet18 |
+| Data Processing | NumPy, Pandas |
+| Data Visualization | Matplotlib, Seaborn |
+| Model Evaluation | Scikit-learn |
+| Development Environment | Google Colab, Jupyter Notebook |
+| Version Control | Git, GitHub |
+
+## 8. Project Structure
 
 ```text
 Brain-Tumor-MRI-Classification/
@@ -142,149 +153,52 @@ Brain-Tumor-MRI-Classification/
 │   └── 04_model_evaluation.ipynb
 │
 ├── src/
-│   ├── __init__.py
-│   ├── dataset.py
-│   ├── preprocessing.py
-│   ├── models.py
-│   ├── train.py
-│   ├── evaluate.py
-│   └── visualization.py
 │
 ├── outputs/
 │   ├── figures/
 │   └── model_results/
 │
 ├── reports/
-│   ├── executive_summary.md
-│   ├── final_analysis_report.md
-│   └── model_evaluation_report.md
+│   ├── project_overview.md
+│   ├── exploratory_data_analysis.md
+│   ├── model_training_analysis.md
+│   ├── model_evaluation_report.md
+│   └── final_project_report.md
 │
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## 7. Technologies and Libraries
+## 9. Detailed Reports
 
-| Category | Tools |
-|---|---|
-| Programming Language | Python |
-| Deep Learning Framework | PyTorch |
-| Computer Vision | Torchvision |
-| Data Processing | NumPy, Pandas |
-| Image Processing | Pillow |
-| Data Visualization | Matplotlib, Seaborn |
-| Model Evaluation | Scikit-learn |
-| Development Environment | Jupyter Notebook |
-| Version Control | Git, GitHub |
+For more details about the experiments and analysis, see:
 
-## 8. Installation and Usage
+- [Project Overview](reports/project_overview.md)
+- [Exploratory Data Analysis](reports/exploratory_data_analysis.md)
+- [Model Training Analysis](reports/model_training_analysis.md)
+- [Model Evaluation Report](reports/model_evaluation_report.md)
+- [Final Project Report](reports/final_project_report.md)
 
-### Step 1: Clone the Repository
+## 10. Limitations and Future Work
 
-```bash
-git clone https://github.com/qingqing-DA/Brain-Tumor-MRI-Classification.git
-
-cd Brain-Tumor-MRI-Classification
-```
-
-### Step 2: Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**macOS/Linux:**
-
-```bash
-source .venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4: Prepare the Dataset
-
-Download the selected Brain Tumor MRI dataset from Kaggle.
-
-Organize the dataset according to the directory structure described in the Dataset Description section and the data loading implementation.
-
-### Step 5: Run the Notebooks
-
-Open Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-Run the notebooks in the following order:
-
-1. Data Exploration and Preprocessing
-2. CNN Model Training
-3. ResNet18 Transfer Learning
-4. Model Evaluation
-
-## 9. Expected Outputs
-
-The project aims to generate the following results:
-
-**Data Exploration**
-- Class distribution visualization
-- Sample MRI image visualization
-- Image preprocessing examples
-
-**Model Training**
-- Training and validation loss curves
-- Training and validation accuracy curves
-- Trained model weights
-
-**Model Evaluation**
-- Classification report
-- Confusion matrix
-- Model performance comparison
-- Sample prediction visualizations
-
-Actual experimental results will be added after model training and evaluation.
-
-## 10. Research Significance
-
-This project provides practical experience in applying deep learning and computer vision techniques to medical image classification.
-
-It demonstrates an analytical workflow involving image preprocessing, neural network development, transfer learning, model evaluation, and interpretation of classification results.
-
-The project also explores how pretrained deep learning architectures can be adapted to specialized image classification tasks.
-
-## 11. Future Improvements
+This project is an experimental image classification study and is not intended for clinical diagnosis.
 
 Potential improvements include:
 
-- Experimenting with additional CNN architectures.
-- Exploring ResNet50 and EfficientNet.
-- Applying learning rate scheduling and hyperparameter tuning.
-- Addressing class imbalance where necessary.
-- Exploring model interpretability techniques such as Grad-CAM.
-- Evaluating model generalization on independent datasets.
+- Fine-tuning pretrained ResNet18 layers.
+- Exploring EfficientNet and DenseNet architectures.
+- Applying Grad-CAM for model interpretability.
+- Conducting systematic hyperparameter optimization.
+- Evaluating model generalization on external datasets.
+- Verifying patient-level data separation where patient identifiers are available.
 
-## 12. Disclaimer
-
-This project is intended for educational and research purposes only. It is not a medical device and should not be used to diagnose, treat, or make clinical decisions about brain tumors.
-
-## 13. Author
+## 11. Author
 
 **Na Ren**
 
-Master of Science in Computer Science
+M.S. in Computer Science
 
-Interests: Data Science | Deep Learning | Medical AI | Biomedical Data Analysis | Research Support
+Interested in Data Analysis, Machine Learning, Deep Learning, and Research Support.
 
+GitHub: [Your GitHub Profile URL]
