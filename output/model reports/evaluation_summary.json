@@ -1,0 +1,34 @@
+{
+    "test_samples": 1600,
+    "class_names": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "cnn_checkpoint": "/content/gdrive/MyDrive/BrainTumorProject/outputs/model_results/checkpoints/best_cnn_model.pth",
+    "resnet18_checkpoint": "/content/gdrive/MyDrive/BrainTumorProject/outputs/model_results/checkpoints/best_resnet18_model.pth",
+    "metrics": [
+        {
+            "model": "Custom CNN",
+            "accuracy": 0.8175,
+            "precision_macro": 0.823175272992936,
+            "recall_macro": 0.8175,
+            "f1_macro": 0.8157750201294636,
+            "precision_weighted": 0.823175272992936,
+            "recall_weighted": 0.8175,
+            "f1_weighted": 0.8157750201294636
+        },
+        {
+            "model": "ResNet18 Transfer Learning",
+            "accuracy": 0.795,
+            "precision_macro": 0.7954025071593075,
+            "recall_macro": 0.7949999999999999,
+            "f1_macro": 0.7875539889021753,
+            "precision_weighted": 0.7954025071593077,
+            "recall_weighted": 0.795,
+            "f1_weighted": 0.7875539889021752
+        }
+    ],
+    "note": "Metrics are calculated on the independent Testing folder."
+}

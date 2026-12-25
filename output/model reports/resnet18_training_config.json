@@ -1,0 +1,23 @@
+{
+    "model_name": "ResNet18",
+    "pretrained_weights": "ImageNet ResNet18_Weights.DEFAULT",
+    "training_strategy": "Frozen feature extractor; train final fully connected layer",
+    "seed": 42,
+    "image_size": 224,
+    "batch_size": 32,
+    "num_epochs": 12,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "class_names": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "training_samples": 4480,
+    "validation_samples": 1120,
+    "best_epoch": 12,
+    "best_validation_loss": 0.4753261489527566,
+    "device": "cuda",
+    "gpu_name": "Tesla T4"
+}

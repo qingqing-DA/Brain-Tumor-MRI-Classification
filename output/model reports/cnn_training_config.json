@@ -1,0 +1,21 @@
+{
+    "model_name": "BrainTumorCNN",
+    "seed": 42,
+    "image_size": 224,
+    "batch_size": 32,
+    "num_epochs": 15,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "class_names": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "training_samples": 4480,
+    "validation_samples": 1120,
+    "best_epoch": 15,
+    "best_validation_loss": 0.36244323679379054,
+    "device": "cuda",
+    "gpu_name": "Tesla T4"
+}

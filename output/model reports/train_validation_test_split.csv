@@ -1,0 +1,5 @@
+class,training,validation,testing
+glioma,1120,280,400
+meningioma,1120,280,400
+notumor,1120,280,400
+pituitary,1120,280,400

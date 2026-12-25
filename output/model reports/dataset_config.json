@@ -1,0 +1,20 @@
+{
+    "project_name": "Brain Tumor MRI Classification",
+    "class_names": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "num_classes": 4,
+    "image_size": 224,
+    "batch_size": 32,
+    "validation_size": 0.2,
+    "random_seed": 42,
+    "training_images": 4480,
+    "validation_images": 1120,
+    "testing_images": 1600,
+    "device": "cpu",
+    "train_dir": "/content/Brain-Tumor-MRI-Classification/data/raw/Training",
+    "test_dir": "/content/Brain-Tumor-MRI-Classification/data/raw/Testing"
+}
