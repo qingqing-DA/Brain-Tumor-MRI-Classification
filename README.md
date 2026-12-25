@@ -107,15 +107,15 @@ The class-level results show that model performance varied across categories. Re
 
 ### Model Performance Comparison
 
-![Model Comparison](outputs/figures/model_comparison.png)
+<img width="2670" height="1586" alt="model_comparison" src="https://github.com/user-attachments/assets/71c8c577-61d9-4b8f-bf80-22d61457195c" />
 
 ### Training Performance
 
-![Custom CNN Training Loss](outputs/figures/cnn_training_loss.png)
+<img width="2520" height="1525" alt="cnn_training_loss" src="https://github.com/user-attachments/assets/e1ecdefa-1178-45ba-a919-28fb1982ed8e" />
 
 ### Confusion Matrix
 
-![ResNet18 Confusion Matrix](outputs/figures/resnet18_confusion_matrix.png)
+<img width="2196" height="1869" alt="resnet18_confusion_matrix" src="https://github.com/user-attachments/assets/78072c8f-d340-48db-8a6b-edccabc15e91" />
 
 ## 6. Key Findings
 
